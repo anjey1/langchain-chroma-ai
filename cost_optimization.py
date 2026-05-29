@@ -1,3 +1,4 @@
+import os
 """
 Cost Optimization Patterns
 Reducing LLM costs in production
@@ -21,9 +22,9 @@ class ModelRouter:
     """Route queries to appropriate model based on complexity."""
 
     def __init__(self):
-        self.cheap_model = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+        self.cheap_model = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
         self.expensive_model = ChatOpenAI(model="gpt-4o", temperature=0)
-        self.classifier = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+        self.classifier = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
 
     def classify_complexity(self, query: str) -> str:
         """Classify query complexity."""
@@ -104,7 +105,7 @@ class SemanticCache:
     def __init__(self, similarity_threshold: float = 0.9):
         self.cache = {}
         self.threshold = similarity_threshold
-        self.embedder = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+        self.embedder = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
 
     def _hash_query(self, query: str) -> str:
         """Create hash of normalized query."""
@@ -137,7 +138,7 @@ class CachedLLM:
     """LLM wrapper with caching."""
 
     def __init__(self):
-        self.llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+        self.llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
         self.cache = SemanticCache()
         self.cache_hits = 0
         self.cache_misses = 0
@@ -237,7 +238,7 @@ class BudgetedLLM:
     """LLM with token budgeting."""
 
     def __init__(self, max_tokens: int = 4000):
-        self.llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+        self.llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
         self.budget = TokenBudget(max_tokens_per_request=max_tokens)
 
     @traceable(name="budgeted_invoke")

@@ -1,3 +1,4 @@
+import os
 """
 Section 2 Project: AI Research Assistant
 Complete RAG system with conversation memory
@@ -63,7 +64,7 @@ class AIResearchAssistant:
         # 1. Embeddings - turns text into vectors
         self.embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
 
-        self.llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+        self.llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
 
         # 2. Splitter - breaks big docs into chunks
         self.splitter = RecursiveCharacterTextSplitter(

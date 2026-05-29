@@ -1,3 +1,4 @@
+import os
 """
 Section 4 Project: Multi-Agent Research System
 Combines all patterns from Section 4 into a working research pipeline.
@@ -23,8 +24,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
-creative_llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.7)
+llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
+creative_llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0.7)
 
 
 # ============================================================

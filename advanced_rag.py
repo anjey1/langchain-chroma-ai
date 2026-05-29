@@ -1,3 +1,4 @@
+import os
 """
 Advanced RAG Patterns
 Multi-query, self-query, compression, hybrid search
@@ -186,7 +187,7 @@ def demo_multi_query_retriever():
     print("=" * 60)
 
     vectorstore = create_base_vectorstore()
-    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.3)
+    llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0.3)
 
     # Create multi-query retriever
     retriever = MultiQueryRetriever.from_llm(
@@ -218,7 +219,7 @@ def demo_contextual_compression():
     print("=" * 60)
 
     vectorstore = create_base_vectorstore()
-    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+    llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
 
     # Create compressor
     compressor = LLMChainExtractor.from_llm(llm)
@@ -392,7 +393,7 @@ def demo_advanced_rag_chain():
     print("=" * 60)
 
     vectorstore = create_base_vectorstore()
-    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+    llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
 
     # Multi-query for better recall
     multi_retriever = MultiQueryRetriever.from_llm(

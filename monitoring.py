@@ -1,3 +1,4 @@
+import os
 """
 Monitoring and Logging for Production
 Structured logging, metrics, and alerts
@@ -128,7 +129,7 @@ class InstrumentedLLM:
     """LLM with full instrumentation."""
 
     def __init__(self):
-        self.llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+        self.llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
         self.metrics = MetricsCollector()
         self.logger = setup_logging()
 

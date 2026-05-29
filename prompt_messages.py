@@ -34,7 +34,7 @@ messages = prompt.format_messages(
 
 # print(messages)
 
-# model = init_chat_model(model="gpt-4o-mini", temperature=0)
+# model = init_chat_model(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
 # response = model.invoke(messages)
 # print(response.content)
 
@@ -86,7 +86,7 @@ final_prompt = ChatPromptTemplate.from_messages(
 )
 
 
-model = init_chat_model(model="gpt-4o-mini", temperature=0)
+model = init_chat_model(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
 response = model.invoke(final_prompt.format_messages(input="happy"))
 
 print(response.content)

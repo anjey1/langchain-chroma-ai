@@ -35,7 +35,7 @@ def demo_basic_memory():
     print("Using RunnableWithMessageHistory (modern approach)")
     print("=" * 60)
 
-    # llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.7)
+    # llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0.7)
 
     # Prompt with history placeholder
     prompt = ChatPromptTemplate.from_messages(
@@ -286,8 +286,8 @@ def demo_summary_memory():
     print("=" * 60)
 
     # --- Setup ---
-    summary_llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
-    chat_llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.7)
+    summary_llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
+    chat_llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0.7)
 
     # The conversation prompt: summary of old context + recent messages
     chat_prompt = ChatPromptTemplate.from_messages(
@@ -487,7 +487,7 @@ def exercise_persistent_memory_proof():
 
     # --- Helper: build a fresh chain (simulates a new program run) ---
     def build_chain():
-        llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.7)
+        llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0.7)
 
         def get_session_history(sid: str) -> BaseChatMessageHistory:
             return SQLChatMessageHistory(

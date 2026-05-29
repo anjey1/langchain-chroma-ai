@@ -1,3 +1,4 @@
+import os
 """
 Hierarchical Agents in LangGraph
 Multi-level supervisors with department routing using subgraphs
@@ -15,7 +16,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
 
 
 # ============================================================

@@ -16,7 +16,7 @@ load_dotenv()
 
 def demo_init_chat_model():
     chat_model = init_chat_model(
-        model="gpt-4o-mini",
+        model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"),
         # model_provider="openai",
         temperature=0.7,
         streaming=True,
@@ -45,7 +45,7 @@ def demo_model_comparison():
 
     models = {
         "gpt-4o-mini": init_chat_model(
-            model="gpt-4o-mini",
+            model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"),
             temperature=0.7,
             streaming=False,
         ),
@@ -73,7 +73,7 @@ def demo_model_comparison():
 
 
 def demo_message():
-    model = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+    model = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
 
     # using message objects (more control over roles)
     messages = [

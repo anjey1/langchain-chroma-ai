@@ -1,3 +1,4 @@
+import os
 """
 Tool-Calling Agents with LangGraph
 Building agents that can use tools
@@ -18,7 +19,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.0)
+llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0.0)
 
 
 @tool

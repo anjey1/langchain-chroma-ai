@@ -1,3 +1,4 @@
+import os
 """
 Agent Communication Patterns in LangGraph
 Shared state, message passing, and blackboard pattern
@@ -16,7 +17,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
 
 
 # ============================================================

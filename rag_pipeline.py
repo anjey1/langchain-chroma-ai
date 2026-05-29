@@ -1,3 +1,4 @@
+import os
 """
 Building RAG Pipelines
 Complete retrieval-augmented generation implementation
@@ -55,7 +56,7 @@ LangChain itself is open source and free. LangSmith (the observability platform)
 Install with: pip install langchain langchain-openai
 Create your first chain in under 10 lines of code.
 """
-llm = init_chat_model(model="gpt-4o-mini", temperature=0.2)
+llm = init_chat_model(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0.2)
 
 
 def create_kb():
@@ -283,7 +284,7 @@ def exercise_document_qa():
             self.retriever = self.vectorstore.as_retriever(search_kwargs={"k": 3})
 
             # Create chain
-            self.llm = init_chat_model(model="gpt-4o-mini", temperature=0.2)
+            self.llm = init_chat_model(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0.2)
 
             self.prompt = ChatPromptTemplate.from_template(
                 """

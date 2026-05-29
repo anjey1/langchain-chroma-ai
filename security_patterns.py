@@ -1,3 +1,4 @@
+import os
 """
 Security & PII Handling Patterns
 Protecting LLM applications in production
@@ -139,7 +140,7 @@ class SecurityGuard:
     """Use LLM to detect malicious intent."""
 
     def __init__(self):
-        self.llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+        self.llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
 
         self.prompt = ChatPromptTemplate.from_messages(
             [
@@ -267,7 +268,7 @@ class SecurePipeline:
         self.pii_detector = PIIDetector()
         self.guard = SecurityGuard()
         self.validator = OutputValidator()
-        self.llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+        self.llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
 
     @traceable(name="secure_process")
     def process(self, user_input: str) -> dict:

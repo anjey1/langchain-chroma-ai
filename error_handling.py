@@ -1,3 +1,4 @@
+import os
 """
 Error Handling and Reliability Patterns
 Building robust LangGraph applications
@@ -155,7 +156,7 @@ class FallbackChain:
 
     def __init__(self):
         self.models = [
-            ("gpt-4o-mini", ChatOpenAI(model="gpt-4o-mini", temperature=0, timeout=10)),
+            ("gpt-4o-mini", ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0, timeout=10)),
             ("gpt-4o", ChatOpenAI(model="gpt-4o", temperature=0, timeout=10)),
             (
                 "claude-sonnet",
@@ -235,7 +236,7 @@ class RobustState(TypedDict):
 def create_robust_agent():
     """Create agent with built-in error handling."""
 
-    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+    llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
 
     def process_with_retry(state: RobustState) -> dict:
         """Process with retry logic built-in."""

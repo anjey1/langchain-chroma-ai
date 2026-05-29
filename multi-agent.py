@@ -1,3 +1,4 @@
+import os
 from langgraph.graph import StateGraph, START, END
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import HumanMessage, AIMessage, SystemMessage, BaseMessage
@@ -17,7 +18,7 @@ class SupervisorState(TypedDict):
     final_response: str  # the final response to the user when the task is complete
 
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.0)
+llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0.0)
 
 
 # define what the supervisor can decide

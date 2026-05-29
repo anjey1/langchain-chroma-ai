@@ -1,3 +1,4 @@
+import os
 """
 Supervisor Architecture in LangGraph
 One agent coordinates multiple specialist agents
@@ -24,7 +25,7 @@ class SupervisorState(TypedDict):
     final_response: str
 
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
 
 
 def create_supervisor_system():

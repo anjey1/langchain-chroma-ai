@@ -1,3 +1,4 @@
+import os
 from langchain_core.prompts import (
     ChatPromptTemplate,
     FewShotChatMessagePromptTemplate,
@@ -19,7 +20,7 @@ parser = StrOutputParser()
 
 prompt = ChatPromptTemplate.from_template("wire a short poem about {topic}")
 
-llm = init_chat_model(model="gpt-4o-mini", temperature=0)
+llm = init_chat_model(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
 
 chain = prompt | llm | parser
 

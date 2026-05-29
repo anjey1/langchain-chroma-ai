@@ -1,3 +1,4 @@
+import os
 """
 Understanding Chains in LangChain V.1
 LCEL patterns, composition, and debugging
@@ -18,7 +19,7 @@ from langchain_core.runnables import (
 
 load_dotenv()
 
-model = init_chat_model(model="gpt-4o-mini", temperature=0)
+model = init_chat_model(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
 
 
 def demo_basic_chain():

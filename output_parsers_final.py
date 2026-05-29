@@ -1,3 +1,4 @@
+import os
 """
 Output Parsers and Structured Output in LangChain V.1
 """
@@ -15,7 +16,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-model = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+model = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
 
 
 def demo_str_parser():

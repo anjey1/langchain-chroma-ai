@@ -1,3 +1,4 @@
+import os
 """
 Human-in-the-Loop Patterns in LangGraph
 Interrupt, review, modify, and resume
@@ -13,7 +14,7 @@ import time
 
 load_dotenv()
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+llm = ChatOpenAI(model=os.getenv("CHAT_MODEL", "deepseek/deepseek-v4-flash:free"), temperature=0)
 
 
 # ─── Helper for visual separation ───

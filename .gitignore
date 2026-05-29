@@ -1,19 +1,51 @@
 # Environment variables — NEVER commit these
 .env
+.env.*
+!.env.example
 
 # Python
 __pycache__/
 *.pyc
 *.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environments
 .venv/
 venv/
+env/
+
+# uv
+.uv/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Vector / AI data
+chroma_db/
+*.faiss
+*.pkl
+*.bin
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
 
 # IDE
 .vscode/
 .idea/
+*.swp
+*.swo
 
 # OS
 .DS_Store
 Thumbs.db
-.claude 
-chroma_db/
+
+# Claude
+.claude
