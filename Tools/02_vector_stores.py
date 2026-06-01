@@ -1,15 +1,14 @@
 import os
-from langchain_openai.embeddings import OpenAIEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 import tempfile
-import shutil
 from dotenv import load_dotenv
 
 load_dotenv()
 
-embeddings_model = OpenAIEmbeddings(model=os.getenv("EMBEDDING_MODEL", "text-embedding-3-small"))
+embeddings_model = GoogleGenerativeAIEmbeddings(model=os.getenv("EMBEDDING_MODEL", "models/gemini-embedding-001"))
 
 # Sample documents
 SAMPLE_DOCS = [
@@ -60,9 +59,9 @@ def chroma_basics():
 
         # perform similarity search
         query = "What is LangChain?"
-        results = vectorstore.similarity_search(query, k=2)
+        results = vectorstore.similarity_search(query, k=3)
 
-        print(f"Top 2 results for query '{query}':")
+        print(f"Top 3 results for query '{query}':")
         for i, doc in enumerate(results):
             print(
                 f"Result {i+1}: {doc.page_content} (Source: {doc.metadata['source']})"
@@ -102,7 +101,7 @@ def metadata_filtering():
         print(f"Results without metadata filtering for query '{query}':")
         for i, doc in enumerate(results):
             print(
-                f"Result {i+1}: {doc.page_content} (Source: {doc.metadata['source']})"
+                f"Result {i+1}: {doc.page_content} (Source: {doc.metadata['source']} (Topid: {doc.metadata['topic']}))"
             )
 
         # with metadata filtering
@@ -113,7 +112,7 @@ def metadata_filtering():
         print(f"\nResults with metadata filtering for query '{query}':")
         for i, doc in enumerate(filtered_results):
             print(
-                f"Result {i+1}: {doc.page_content} (Source: {doc.metadata['source']})"
+                f"Result {i+1}: {doc.page_content} (Source: {doc.metadata['source']} (Topid: {doc.metadata['topic']}))"
             )
 
 
@@ -122,7 +121,7 @@ def as_retriever():
     with tempfile.TemporaryDirectory() as tmpdir:
         vectorstore = Chroma.from_documents(
             documents=SAMPLE_DOCS,
-            embedding=OpenAIEmbeddings(model="text-embedding-3-small"),
+            embedding=embeddings_model,
             persist_directory=tmpdir,
         )
 
@@ -247,7 +246,7 @@ def exercise_vector_store_setup():
 if __name__ == "__main__":
     # chroma_basics()
     # similarity_search_with_scores()
-    # metadata_filtering()
+     metadata_filtering()
     # as_retriever()
     # persist_chroma()
-    exercise_vector_store_setup()
+    # exercise_vector_store_setup()
